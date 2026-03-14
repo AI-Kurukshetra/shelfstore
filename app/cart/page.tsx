@@ -13,17 +13,17 @@ export default function CartPage() {
   const total = subtotal;
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-brand-100 via-brand-50 to-brand-50">
+    <main className="min-h-screen bg-gradient-to-b from-brand-100 via-brand-50 to-white">
       <Navbar />
 
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-6 py-12">
         <h1 className="text-4xl font-black text-brand-900">Your Cart</h1>
         <p className="mt-2 text-brand-600">Review items, update quantities, and continue to checkout.</p>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+        <div className="mt-8 grid animate-fade-in gap-6 lg:grid-cols-[1.65fr_1fr]">
           <div className="space-y-4">
             {cartItems.length === 0 ? (
-              <article className="rounded-2xl border border-brand-200 bg-white p-8 text-center shadow-sm">
+              <article className="rounded-xl border border-brand-200 bg-white p-8 text-center shadow-sm">
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-100 text-brand-700">
                   <svg viewBox="0 0 24 24" className="h-9 w-9" fill="none" stroke="currentColor" strokeWidth="1.8">
                     <path
@@ -38,14 +38,14 @@ export default function CartPage() {
                 <p className="mt-4 text-brand-700">Your cart is empty</p>
                 <Link
                   href="/products"
-                  className="mt-4 inline-flex items-center justify-center rounded-lg border border-brand-300 px-4 py-2 text-sm font-semibold text-brand-900 transition hover:bg-brand-100"
+                  className="mt-4 inline-flex items-center justify-center rounded-xl border border-brand-300 px-4 py-2 text-sm font-semibold text-brand-900 transition-all hover:scale-[1.02] hover:bg-brand-100"
                 >
                   Browse Products
                 </Link>
               </article>
             ) : (
               cartItems.map((item) => (
-                <article key={item.id} className="rounded-2xl border border-brand-200 bg-white p-5 shadow-sm">
+                <article key={item.id} className="rounded-xl border border-brand-200 bg-white p-5 shadow-sm transition-all hover:shadow-md">
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center gap-4">
                       <div className="relative h-20 w-20 overflow-hidden rounded-xl border border-brand-200 bg-brand-100">
@@ -63,10 +63,10 @@ export default function CartPage() {
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <div className="flex items-center rounded-lg border border-brand-300">
+                      <div className="flex items-center rounded-xl border border-brand-300 bg-white">
                         <button
                           onClick={() => decreaseQuantity(item.id)}
-                          className="px-3 py-1.5 text-brand-700 hover:bg-brand-100"
+                          className="px-3 py-1.5 text-brand-700 transition-all hover:bg-brand-100"
                           aria-label={`Decrease quantity of ${item.name}`}
                         >
                           -
@@ -74,7 +74,7 @@ export default function CartPage() {
                         <span className="min-w-9 text-center text-sm font-semibold text-brand-900">{item.quantity}</span>
                         <button
                           onClick={() => increaseQuantity(item.id)}
-                          className="px-3 py-1.5 text-brand-700 hover:bg-brand-100"
+                          className="px-3 py-1.5 text-brand-700 transition-all hover:bg-brand-100"
                           aria-label={`Increase quantity of ${item.name}`}
                         >
                           +
@@ -82,7 +82,7 @@ export default function CartPage() {
                       </div>
                       <button
                         onClick={() => removeFromCart(item.id)}
-                        className="rounded-lg border border-red-200 px-3 py-1.5 text-sm font-medium text-red-600 hover:bg-red-50"
+                        className="rounded-xl border border-red-200 px-3 py-1.5 text-sm font-medium text-red-600 transition-all hover:scale-[1.02] hover:bg-red-50"
                       >
                         Remove
                       </button>
@@ -93,7 +93,7 @@ export default function CartPage() {
             )}
           </div>
 
-          <aside className="h-fit rounded-2xl border border-brand-200 bg-white p-6 shadow-sm">
+          <aside className="h-fit rounded-xl border border-brand-200 bg-white p-6 shadow-sm lg:sticky lg:top-24">
             <h2 className="text-xl font-bold text-brand-900">Order Summary</h2>
             <div className="mt-4 space-y-3 text-sm text-brand-700">
               <div className="flex items-center justify-between">
@@ -114,7 +114,7 @@ export default function CartPage() {
 
             <Link
               href="/checkout"
-              className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-brand-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-800"
+              className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-brand-900 px-4 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:scale-[1.02] hover:bg-brand-800"
             >
               Proceed to Checkout
             </Link>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import AddToCartButton from "@/components/AddToCartButton";
 import type { Product } from "@/types/product";
 
 type ProductCardProps = {
@@ -8,8 +9,8 @@ type ProductCardProps = {
 
 export default function ProductCard({ product }: ProductCardProps) {
   return (
-    <article className="group overflow-hidden rounded-2xl border border-brand-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
-      <Link href={`/products/${product.id}`} className="block">
+    <article className="group animate-fade-in overflow-hidden rounded-xl border border-brand-200 bg-white shadow-sm transition-all hover:scale-[1.02] hover:shadow-md">
+      <Link href={`/products/${product.id}`} className="block" aria-label={`View ${product.name}`}>
         <div className="relative aspect-square overflow-hidden bg-brand-100">
           {product.image_url ? (
             <Image
@@ -26,16 +27,15 @@ export default function ProductCard({ product }: ProductCardProps) {
 
       <div className="space-y-4 p-5">
         <div>
-          <h3 className="line-clamp-1 text-lg font-bold text-brand-900">{product.name}</h3>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-500">{product.category}</p>
+          <h3 className="mt-2 line-clamp-1 text-lg font-bold text-brand-900">{product.name}</h3>
           <p className="mt-2 text-2xl font-black text-brand-900">${product.price.toFixed(2)}</p>
         </div>
 
-        <Link
-          href={`/products/${product.id}`}
-          className="inline-flex w-full items-center justify-center rounded-lg bg-brand-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-800"
-        >
-          View Product
-        </Link>
+        <AddToCartButton
+          product={{ id: product.id, name: product.name, price: product.price, image_url: product.image_url }}
+          className="w-full"
+        />
       </div>
     </article>
   );

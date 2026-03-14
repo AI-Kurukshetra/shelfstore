@@ -56,27 +56,27 @@ export default function OrdersPage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-brand-100 via-brand-50 to-brand-50">
+    <main className="min-h-screen bg-gradient-to-b from-brand-100 via-brand-50 to-white">
       <Navbar />
 
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-6 py-12">
         <h1 className="text-4xl font-black text-brand-900">My Orders</h1>
         <p className="mt-2 text-brand-600">Track your placed orders and review ordered items.</p>
 
         {!hasLoaded ? (
-          <div className="mt-8 rounded-2xl border border-brand-200 bg-white p-8 text-brand-700 shadow-sm">Loading orders...</div>
+          <div className="mt-8 rounded-xl border border-brand-200 bg-white p-8 text-brand-700 shadow-sm">Loading orders...</div>
         ) : orders.length === 0 ? (
-          <div className="mt-8 rounded-2xl border border-brand-200 bg-white p-8 text-brand-700 shadow-sm">
+          <div className="mt-8 rounded-xl border border-brand-200 bg-white p-8 text-brand-700 shadow-sm">
             No orders found yet.
           </div>
         ) : (
-          <div className="mt-8 divide-y divide-brand-200 rounded-2xl border border-brand-200 bg-white shadow-sm">
+          <div className="mt-8 space-y-5">
             {orders
               .slice()
               .reverse()
               .map((order) => (
-                <article key={order.id} className="p-6">
-                  <div className="grid gap-3 text-sm text-brand-700 sm:grid-cols-2 lg:grid-cols-5">
+                <article key={order.id} className="animate-fade-in rounded-xl border border-brand-200 bg-white p-6 shadow-sm">
+                  <div className="grid gap-3 text-sm text-brand-700 sm:grid-cols-2 lg:grid-cols-4">
                     <p>
                       <span className="font-semibold text-brand-900">Order ID:</span> {order.id}
                     </p>
@@ -90,9 +90,11 @@ export default function OrdersPage() {
                     <p>
                       <span className="font-semibold text-brand-900">Payment Method:</span> {order.paymentMethod}
                     </p>
+                  </div>
+                  <div className="mt-3">
                     <p>
-                      <span className="font-semibold text-brand-900">Status:</span>{" "}
-                      <span className={`rounded-full px-2 py-1 text-xs font-semibold ${getStatusBadgeClass(order.status)}`}>
+                      <span className="font-semibold text-brand-900">Status:</span>
+                      <span className={`ml-2 rounded-full px-2.5 py-1 text-xs font-semibold ${getStatusBadgeClass(order.status)}`}>
                         {order.status}
                       </span>
                     </p>

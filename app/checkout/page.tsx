@@ -67,53 +67,53 @@ export default function CheckoutPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-brand-100 via-brand-50 to-brand-50">
+    <main className="min-h-screen bg-gradient-to-b from-brand-100 via-brand-50 to-white">
       <Navbar />
 
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-6 py-12">
         <h1 className="text-4xl font-black text-brand-900">Checkout</h1>
         <p className="mt-2 text-brand-600">Enter shipping details and confirm your order.</p>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
-          <form className="rounded-2xl border border-brand-200 bg-white p-6 shadow-sm sm:p-8">
+        <div className="mt-8 grid animate-fade-in gap-6 lg:grid-cols-[1.65fr_1fr]">
+          <form className="rounded-xl border border-brand-200 bg-white p-6 shadow-sm sm:p-8">
             <h2 className="text-xl font-bold text-brand-900">Customer Details</h2>
 
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label className="mb-1 block text-sm font-medium text-brand-700">Full Name</label>
+                <label className="mb-1.5 block text-sm font-medium text-brand-700">Full Name</label>
                 <input
                   value={fullName}
                   onChange={(event) => setFullName(event.target.value)}
-                  className="w-full rounded-lg border border-brand-300 px-3 py-2.5 outline-none ring-brand-300 transition focus:ring"
+                  className="w-full rounded-xl border border-brand-300 px-3 py-2.5 outline-none ring-brand-300 transition-all focus:ring"
                   placeholder="Jane Doe"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-sm font-medium text-brand-700">Email</label>
+                <label className="mb-1.5 block text-sm font-medium text-brand-700">Email</label>
                 <input
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
-                  className="w-full rounded-lg border border-brand-300 px-3 py-2.5 outline-none ring-brand-300 transition focus:ring"
+                  className="w-full rounded-xl border border-brand-300 px-3 py-2.5 outline-none ring-brand-300 transition-all focus:ring"
                   placeholder="jane@example.com"
                   type="email"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-sm font-medium text-brand-700">Phone</label>
+                <label className="mb-1.5 block text-sm font-medium text-brand-700">Phone</label>
                 <input
                   value={phone}
                   onChange={(event) => setPhone(event.target.value)}
-                  className="w-full rounded-lg border border-brand-300 px-3 py-2.5 outline-none ring-brand-300 transition focus:ring"
+                  className="w-full rounded-xl border border-brand-300 px-3 py-2.5 outline-none ring-brand-300 transition-all focus:ring"
                   placeholder="(555) 123-4567"
                   type="tel"
                 />
               </div>
               <div className="sm:col-span-2">
-                <label className="mb-1 block text-sm font-medium text-brand-700">Address</label>
+                <label className="mb-1.5 block text-sm font-medium text-brand-700">Address</label>
                 <textarea
                   value={address}
                   onChange={(event) => setAddress(event.target.value)}
-                  className="w-full rounded-lg border border-brand-300 px-3 py-2.5 outline-none ring-brand-300 transition focus:ring"
+                  className="w-full rounded-xl border border-brand-300 px-3 py-2.5 outline-none ring-brand-300 transition-all focus:ring"
                   rows={4}
                   placeholder="Street address, city, state, ZIP"
                 />
@@ -121,7 +121,11 @@ export default function CheckoutPage() {
 
               <div className="sm:col-span-2">
                 <h3 className="mb-2 text-sm font-semibold text-brand-900">Payment Method</h3>
-                <div className="space-y-2 rounded-lg border border-brand-200 bg-brand-50 p-3">
+                <div className="rounded-xl border border-brand-200 bg-brand-50 p-4">
+                  <span className="inline-flex rounded-full bg-brand-900 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
+                    Cash on Delivery
+                  </span>
+                  <div className="mt-3 space-y-2">
                   <label className="flex items-center gap-2 text-sm text-brand-800">
                     <input type="radio" name="payment" checked readOnly />
                     <span>Cash on Delivery (COD)</span>
@@ -130,6 +134,7 @@ export default function CheckoutPage() {
                     <input type="radio" name="payment" disabled />
                     <span>Online Payment (Disabled for now)</span>
                   </label>
+                  </div>
                 </div>
               </div>
             </div>
@@ -137,7 +142,7 @@ export default function CheckoutPage() {
             {formError && <p className="mt-4 text-sm font-medium text-red-600">{formError}</p>}
           </form>
 
-          <aside className="h-fit rounded-2xl border border-brand-200 bg-white p-6 shadow-sm">
+          <aside className="h-fit rounded-xl border border-brand-200 bg-white p-6 shadow-sm lg:sticky lg:top-24">
             <h2 className="text-xl font-bold text-brand-900">Order Summary</h2>
             <ul className="mt-4 space-y-3 text-sm text-brand-700">
               {cartItems.map((item) => (
@@ -168,7 +173,7 @@ export default function CheckoutPage() {
             <button
               onClick={handlePlaceOrder}
               type="button"
-              className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-brand-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-800"
+              className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-brand-900 px-4 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:scale-[1.02] hover:bg-brand-800"
             >
               Place Order
             </button>
